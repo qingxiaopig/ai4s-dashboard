@@ -1,6 +1,6 @@
 /* 数据快照（双源）
  * A. AtomGit openJiuwen/agent-solution · pub-ai4s · 分支增量（merge-base 12735f553..HEAD）
- *    由 analysis-agent/branch_scope_stats.py 产出结果整理。
+ *    由 analysis-agent/branch_scope_generic.py 产出结果整理。
  * B. 算力作战体验和验证Lab · 工具清单 v6（18 个 CodeHub 仓库）
  *    来自 算力作战体验和验证Lab_工具清单_v6.xlsx、卡片清单与代码统计.xlsx、作者代码贡献统计.xlsx。
  * 两套口径统计对象不同，不可相加；禁止手工新增未统计的数据。
@@ -9,30 +9,30 @@ window.AI4S_DATA = {
   meta: {
     repo: "openJiuwen/agent-solution",
     branch: "pub-ai4s",
-    head: "21afec910",
+    head: "e219ed713",
     base: "12735f553",
-    syncAt: "2026-11-10 18:05 +08:00",
-    range: "2026-10-20 ~ 2026-10-30",
-    days: 11
+    syncAt: "2026-12-28 10:00 +08:00",
+    range: "2026-10-20 ~ 2026-12-25",
+    days: 67
   },
 
   totals: {
-    commits: 7,
-    contentCommits: 5,
-    mergeCommits: 2,
-    files: 47,
-    add: 10442,
+    commits: 29,
+    contentCommits: 18,
+    mergeCommits: 11,
+    files: 1488,
+    add: 313846,
     del: 0,
-    net: 10442,
-    cumAdd: 10447,
-    cumDel: 5,
-    binary: 0
+    net: 313846,
+    cumAdd: 313866,
+    cumDel: 20,
+    binary: 24
   },
 
   /* 按内容提交逐日聚合；合并提交不计入文件与行数 */
   daily: [
-    { date: "10-20", key: "2026-10-20", commits: 4, files: 17, lines: 7002, skills: 1 },
-    { date: "10-21", key: "2026-10-21", commits: 1, files: 0, lines: 0, skills: 0 },
+    { date: "10-20", key: "2026-10-20", commits: 4, files: 19, lines: 7007, skills: 1 },
+    { date: "10-21", key: "2026-10-21", commits: 0, files: 0, lines: 0, skills: 0 },
     { date: "10-22", key: "2026-10-22", commits: 0, files: 0, lines: 0, skills: 0 },
     { date: "10-23", key: "2026-10-23", commits: 0, files: 0, lines: 0, skills: 0 },
     { date: "10-24", key: "2026-10-24", commits: 0, files: 0, lines: 0, skills: 0 },
@@ -41,7 +41,18 @@ window.AI4S_DATA = {
     { date: "10-27", key: "2026-10-27", commits: 0, files: 0, lines: 0, skills: 0 },
     { date: "10-28", key: "2026-10-28", commits: 0, files: 0, lines: 0, skills: 0 },
     { date: "10-29", key: "2026-10-29", commits: 0, files: 0, lines: 0, skills: 0 },
-    { date: "10-30", key: "2026-10-30", commits: 2, files: 30, lines: 3440, skills: 2 }
+    { date: "10-30", key: "2026-10-30", commits: 1, files: 30, lines: 3440, skills: 2 },
+    { date: "12-15", key: "2026-12-15", commits: 1, files: 341, lines: 84267, skills: 0 },
+    { date: "12-16", key: "2026-12-16", commits: 0, files: 0, lines: 0, skills: 0 },
+    { date: "12-17", key: "2026-12-17", commits: 1, files: 463, lines: 77502, skills: 1 },
+    { date: "12-18", key: "2026-12-18", commits: 0, files: 0, lines: 0, skills: 0 },
+    { date: "12-19", key: "2026-12-19", commits: 0, files: 0, lines: 0, skills: 0 },
+    { date: "12-20", key: "2026-12-20", commits: 0, files: 0, lines: 0, skills: 0 },
+    { date: "12-21", key: "2026-12-21", commits: 1, files: 39, lines: 5352, skills: 0 },
+    { date: "12-22", key: "2026-12-22", commits: 5, files: 392, lines: 80159, skills: 5 },
+    { date: "12-23", key: "2026-12-23", commits: 3, files: 143, lines: 25336, skills: 1 },
+    { date: "12-24", key: "2026-12-24", commits: 0, files: 0, lines: 0, skills: 0 },
+    { date: "12-25", key: "2026-12-25", commits: 2, files: 58, lines: 5827, skills: 0 }
   ],
 
   commits: [
@@ -79,37 +90,204 @@ window.AI4S_DATA = {
       hash: "21afec910", author: "lbchw", date: "2026-10-30 18:38",
       msg: "!995 merge pub-ai4s into pub-ai4s",
       files: 30, add: 3440, del: 0, net: 0, type: "合并", domain: "ai-bio"
+    },
+    {
+      hash: "4af16b415", author: "y00907261", date: "2026-12-15 14:59",
+      msg: "feat(knowledge): 新增知识与数据接入业务域",
+      files: 341, add: 84267, del: 0, net: 84267, type: "内容", domain: "knowledge"
+    },
+    {
+      hash: "e4b041ba3", author: "lbchw", date: "2026-12-21 10:00",
+      msg: "!1767 merge pub-ai4s into pub-ai4s",
+      files: 341, add: 84267, del: 0, net: 0, type: "合并", domain: "knowledge"
+    },
+    {
+      hash: "3465df272", author: "guanwenting", date: "2026-12-17 10:05",
+      msg: "feat: add data processing and multi-stage results framework",
+      files: 463, add: 77502, del: 0, net: 77502, type: "内容", domain: "data-frame"
+    },
+    {
+      hash: "177b4ccbf", author: "starwinner", date: "2026-12-21 15:11",
+      msg: "add ai-agri 农业育种领域",
+      files: 39, add: 5352, del: 0, net: 5352, type: "内容", domain: "ai-agri"
+    },
+    {
+      hash: "50f99f58f", author: "gcw_8EkgHHri", date: "2026-12-21 16:36",
+      msg: "!1899 merge pub-ai4s into pub-ai4s",
+      files: 39, add: 5352, del: 0, net: 0, type: "合并", domain: "ai-agri"
+    },
+    {
+      hash: "f7735696a", author: "guanwenting", date: "2026-12-22 09:05",
+      msg: "!1816 merge pub-ai4s into pub-ai4s",
+      files: 463, add: 77502, del: 0, net: 0, type: "合并", domain: "data-frame"
+    },
+    {
+      hash: "7a669074e", author: "starwinner", date: "2026-12-22 09:22",
+      msg: "添加skills（水稻文献绘图、品种图谱、蛋白互作、蛋白折叠）",
+      files: 99, add: 14044, del: 13, net: 14031, type: "内容", domain: "ai-agri"
+    },
+    {
+      hash: "3591082a9", author: "maoming", date: "2026-12-22 17:17",
+      msg: "feat(ai-chem): 新增 LabDesignBench 实验方案测评与 Agent 执行轨迹评分",
+      files: 54, add: 19291, del: 0, net: 19291, type: "内容", domain: "tools"
+    },
+    {
+      hash: "faa00a368", author: "maoming", date: "2026-12-22 17:17",
+      msg: "feat(ai-chem): 新增 LabBridgeFlow 实验室工作流编译与全分支仿真框架",
+      files: 152, add: 43997, del: 0, net: 43997, type: "内容", domain: "tools"
+    },
+    {
+      hash: "e963999d8", author: "maoming", date: "2026-12-22 17:17",
+      msg: "feat(ai-chem): 新增 KGCheck 知识图谱证据核验与矛盾诊断工具",
+      files: 87, add: 33022, del: 0, net: 33022, type: "内容", domain: "tools"
+    },
+    {
+      hash: "c9afab677", author: "gcw_8EkgHHri", date: "2026-12-22 18:14",
+      msg: "!1911 merge pub-ai4s into pub-ai4s",
+      files: 99, add: 14044, del: 13, net: 0, type: "合并", domain: "ai-agri"
+    },
+    {
+      hash: "35204e6d0", author: "guanwenting", date: "2026-12-23 09:06",
+      msg: "!1933 merge pub-ai4s into pub-ai4s",
+      files: 293, add: 96310, del: 0, net: 0, type: "合并", domain: "data-frame"
+    },
+    {
+      hash: "f62c4b248", author: "xiaoqingzhu", date: "2026-12-23 09:33",
+      msg: "feat: add SevenNet Ascend sciaccel delivery（材料计算昇腾交付包）",
+      files: 67, add: 10571, del: 0, net: 10571, type: "内容", domain: "sciaccel"
+    },
+    {
+      hash: "85e468a2b", author: "xiaoqingzhu", date: "2026-12-23 09:45",
+      msg: "docs: add sciaccel environment and publication links",
+      files: 1, add: 47, del: 0, net: 47, type: "内容", domain: "sciaccel"
+    },
+    {
+      hash: "1f6f85404", author: "maoming", date: "2026-12-23 11:17",
+      msg: "feat(ai-chem): 新增四个可独立使用的 LabDesignTrain 训练工具",
+      files: 84, add: 9497, del: 0, net: 9497, type: "内容", domain: "tools"
+    },
+    {
+      hash: "b4cad7f6d", author: "guanwenting", date: "2026-12-23 11:30",
+      msg: "!1961 merge pub-ai4s into pub-ai4s",
+      files: 84, add: 9497, del: 0, net: 0, type: "合并", domain: "tools"
+    },
+    {
+      hash: "708a6ac99", author: "guanwenting", date: "2026-12-23 15:16",
+      msg: "!1953 merge feat/sciaccel-sevennet-ascend into pub-ai4s",
+      files: 67, add: 10618, del: 0, net: 0, type: "合并", domain: "sciaccel"
+    },
+    {
+      hash: "d02970942", author: "xiaoqingzhu", date: "2026-12-25 15:05",
+      msg: "refactor(sciaccel): move all contents into sciaccel/sevennet subdirectory",
+      files: 65, add: 0, del: 0, net: 0, type: "内容", domain: "sciaccel"
+    },
+    {
+      hash: "b8a8db9a9", author: "xiaoqingzhu", date: "2026-12-25 15:14",
+      msg: "docs(sciaccel): 更新目录移动后 README 与技术博客中的克隆进入路径",
+      files: 2, add: 2, del: 2, net: 0, type: "内容", domain: "sciaccel"
+    },
+    {
+      hash: "2b59bced8", author: "guanwenting", date: "2026-12-25 15:44",
+      msg: "!2047 merge feat/sciaccel-sevennet-subdir into pub-ai4s",
+      files: 65, add: 2, del: 2, net: 0, type: "合并", domain: "sciaccel"
+    },
+    {
+      hash: "f03c63f67", author: "xiaoqingzhu", date: "2026-12-25 16:25",
+      msg: "feat(sciaccel): add MACE-MP-0 / MACE-MPA-0 Ascend diatomics practice",
+      files: 58, add: 5827, del: 0, net: 5827, type: "内容", domain: "sciaccel"
+    },
+    {
+      hash: "e219ed713", author: "guanwenting", date: "2026-12-25 17:05",
+      msg: "!1972 merge feat/sciaccel-mace-best-practices into pub-ai4s",
+      files: 58, add: 5827, del: 0, net: 0, type: "合并", domain: "sciaccel"
     }
   ],
 
   authors: [
     {
+      name: "maoming", email: "maoming.maoming@huawei.com",
+      commits: 4, merges: 0, add: 105807, del: 0, net: 105807, files: 377,
+      first: "2026-12-22 17:17", last: "2026-12-23 11:17",
+      mergeOnly: false, domain: "tools（实验流程三件套）"
+    },
+    {
+      name: "y00907261", email: "daniel.yangxin@huawei.com",
+      commits: 1, merges: 0, add: 84267, del: 0, net: 84267, files: 341,
+      first: "2026-12-15 14:59", last: "2026-12-15 14:59",
+      mergeOnly: false, domain: "knowledge（知识与数据接入）"
+    },
+    {
+      name: "guanwenting", email: "guanwenting@huawei.com",
+      commits: 1, merges: 6, add: 77502, del: 0, net: 77502, files: 463,
+      first: "2026-12-17 10:05", last: "2026-12-25 17:05",
+      mergeOnly: false, domain: "data-frame（多阶段反馈）"
+    },
+    {
+      name: "starwinner", email: "starwinner@yeah.net",
+      commits: 2, merges: 0, add: 19396, del: 13, net: 19383, files: 137,
+      first: "2026-12-21 15:11", last: "2026-12-22 09:22",
+      mergeOnly: false, domain: "ai-agri（农业育种）"
+    },
+    {
+      name: "xiaoqingzhu", email: "qingxiaopig@163.com",
+      commits: 5, merges: 0, add: 16447, del: 2, net: 16445, files: 192,
+      first: "2026-12-23 09:33", last: "2026-12-25 16:25",
+      mergeOnly: false, domain: "sciaccel（材料计算昇腾）"
+    },
+    {
       name: "ww0205", email: "zhengjiwang@huawei.com",
       commits: 4, merges: 0, add: 7007, del: 5, net: 7002, files: 17,
       first: "2026-10-20 16:53", last: "2026-10-20 17:03",
-      mergeOnly: false, domain: "AI-CHEM"
+      mergeOnly: false, domain: "AI-CHEM（化学假说生成）"
     },
     {
       name: "gcw_8EkgHHri", email: "larmelave@sina.com",
       commits: 1, merges: 0, add: 3440, del: 0, net: 3440, files: 30,
       first: "2026-10-30 18:33", last: "2026-10-30 18:33",
-      mergeOnly: false, domain: "ai-bio"
+      mergeOnly: false, domain: "ai-bio（生命科学）"
     },
     {
       name: "lbchw", email: "xjtlbc@163.com",
+      commits: 0, merges: 3, add: 0, del: 0, net: 0, files: 0,
+      first: "2026-10-21 10:26", last: "2026-12-21 10:00",
+      mergeOnly: true, domain: "合并"
+    },
+    {
+      name: "gcw_8EkgHHri（hisilicon）", email: "zhangjunyu8@hisilicon.com",
       commits: 0, merges: 2, add: 0, del: 0, net: 0, files: 0,
-      first: "2026-10-21 10:26", last: "2026-10-30 18:38",
+      first: "2026-12-21 16:36", last: "2026-12-22 18:14",
       mergeOnly: true, domain: "合并"
     }
   ],
 
   skills: [
     {
+      name: "riceatlas-plotting", domain: "ai-agri",
+      path: "ai-agri/skills/riceatlas-plotting",
+      files: 86, lines: 10922,
+      py: 9197, md: 1339, config: 78, html: 0, other: 308,
+      desc: "水稻文献绘图与品种图谱 Skill"
+    },
+    {
       name: "debateclaw-mcp-ws", domain: "AI-CHEM",
       path: "AI-CHEM/skills/debateclaw-mcp-ws",
       files: 16, lines: 6958,
       py: 5405, md: 1060, config: 172, html: 321, other: 0,
-      desc: "辩论与假说生成 Skill，含 MCP WebSocket 服务、脚本与前端资源"
+      desc: "化学辩论与假说生成 Skill，含 MCP WebSocket 服务、脚本与前端资源"
+    },
+    {
+      name: "torchfold-prediction", domain: "ai-agri",
+      path: "ai-agri/skills/torchfold-prediction",
+      files: 8, lines: 1712,
+      py: 678, md: 559, config: 0, html: 401, other: 74,
+      desc: "蛋白折叠推理 Skill"
+    },
+    {
+      name: "poppin-rice-ppi", domain: "ai-agri",
+      path: "ai-agri/skills/poppin-rice-ppi",
+      files: 4, lines: 1348,
+      py: 968, md: 380, config: 0, html: 0, other: 0,
+      desc: "水稻蛋白质互作预测 Skill"
     },
     {
       name: "pdb-gp-np-epitope", domain: "ai-bio",
@@ -117,6 +295,20 @@ window.AI4S_DATA = {
       files: 4, lines: 831,
       py: 710, md: 121, config: 0, html: 0, other: 0,
       desc: "PDB 糖蛋白 / 纳米颗粒表位分析 Skill"
+    },
+    {
+      name: "datapf-with-pizeo-demo", domain: "data-frame",
+      path: "data_processing_feedback_frame/skills/datapf-with-pizeo-demo",
+      files: 2, lines: 297,
+      py: 0, md: 297, config: 0, html: 0, other: 0,
+      desc: "数据处理 Demo（文档）"
+    },
+    {
+      name: "multi-stage-results-board", domain: "data-frame",
+      path: "data_processing_feedback_frame/skills/multi-stage-results-board",
+      files: 2, lines: 283,
+      py: 0, md: 283, config: 0, html: 0, other: 0,
+      desc: "多阶段结果看板（文档）"
     },
     {
       name: "antigen-x-nanobody-structure", domain: "ai-bio",
@@ -128,49 +320,89 @@ window.AI4S_DATA = {
   ],
 
   categories: [
-    { name: "Skill 技能资产", files: 21, lines: 7902, pct: 75.7, color: "#1f6f5b" },
-    { name: "Service 代码/测试", files: 9, lines: 1488, pct: 14.2, color: "#3d9a7c" },
-    { name: "许可证/第三方", files: 3, lines: 376, pct: 3.6, color: "#c47b2b" },
-    { name: "补丁 .patch", files: 8, lines: 329, pct: 3.2, color: "#d9b47a" },
-    { name: "文档 .md", files: 4, lines: 281, pct: 2.7, color: "#7fa8c9" },
-    { name: "配置", files: 2, lines: 66, pct: 0.6, color: "#a8b8ad" }
+    { name: "实验流程自动化（tools 三件套）", files: 377, lines: 105807, pct: 33.7, color: "#1f6f5b" },
+    { name: "知识与数据接入", files: 341, lines: 84267, pct: 26.8, color: "#3d9a7c" },
+    { name: "多阶段反馈框架", files: 461, lines: 77494, pct: 24.7, color: "#c47b2b" },
+    { name: "农业育种（ai-agri）", files: 137, lines: 19383, pct: 6.2, color: "#d9b47a" },
+    { name: "材料计算（sciaccel 含昇腾）", files: 123, lines: 16441, pct: 5.2, color: "#7fa8c9" },
+    { name: "化学（AI-CHEM）", files: 17, lines: 7002, pct: 2.2, color: "#a8b8ad" },
+    { name: "生命科学（ai-bio）", files: 30, lines: 3440, pct: 1.1, color: "#b58eb5" }
   ],
 
   domains: [
     {
-      name: "AI-CHEM", files: 17, lines: 7002, pct: 67.1, color: "#1f6f5b",
+      name: "tools（实验流程自动化）", files: 377, lines: 105807, pct: 33.7, color: "#1f6f5b",
       children: [
-        { name: "AI-CHEM/skills/debateclaw-mcp-ws", files: 16, lines: 6958 },
-        { name: "AI-CHEM/README.md", files: 1, lines: 44 }
+        { name: "tools/LabBridgeFlow 实验室工作流编译", files: 152, lines: 43997 },
+        { name: "tools/KGCheck 知识图谱证据核验", files: 87, lines: 33022 },
+        { name: "tools/LabDesignBench 实验方案测评", files: 54, lines: 19291 },
+        { name: "tools/LabDesignTrain 训练工具", files: 84, lines: 9497 }
       ]
     },
     {
-      name: "ai-bio", files: 30, lines: 3440, pct: 32.9, color: "#c47b2b",
+      name: "knowledge_and_data_ingestion（知识接入）", files: 341, lines: 84267, pct: 26.8, color: "#3d9a7c",
       children: [
-        { name: "ai-bio/services/bio-graphrag", files: 24, lines: 2446 },
-        { name: "ai-bio/skills", files: 5, lines: 944 },
-        { name: "ai-bio/README.md", files: 1, lines: 50 }
+        { name: "knowledge/services 统一接入服务", files: 340, lines: 84237 },
+        { name: "knowledge/README.md", files: 1, lines: 30 }
+      ]
+    },
+    {
+      name: "data_processing_feedback_frame（多阶段反馈）", files: 461, lines: 77494, pct: 24.7, color: "#c47b2b",
+      children: [
+        { name: "datapf-with-pizeo-demo 数据处理 Demo", files: 338, lines: 62295 },
+        { name: "multi-stage-results-board 多阶段结果看板", files: 117, lines: 14577 },
+        { name: "skills 小工具", files: 4, lines: 580 },
+        { name: "README / .gitignore", files: 2, lines: 42 }
+      ]
+    },
+    {
+      name: "ai-agri（农业育种）", files: 137, lines: 19383, pct: 6.2, color: "#d9b47a",
+      children: [
+        { name: "skills（水稻绘图/蛋白预测 4 个）", files: 98, lines: 13982 },
+        { name: "riceatlas-research-team 研究团队", files: 38, lines: 5304 },
+        { name: "README.md", files: 1, lines: 97 }
+      ]
+    },
+    {
+      name: "sciaccel（材料计算 / 昇腾）", files: 123, lines: 16441, pct: 5.2, color: "#7fa8c9",
+      children: [
+        { name: "sevennet 材料网络（昇腾交付包）", files: 65, lines: 10614 },
+        { name: "mace-ascend-diatomics MACE-MP-0 实践", files: 58, lines: 5827 }
+      ]
+    },
+    {
+      name: "AI-CHEM（化学假说生成）", files: 17, lines: 7002, pct: 2.2, color: "#a8b8ad",
+      children: [
+        { name: "skills/debateclaw-mcp-ws", files: 16, lines: 6958 },
+        { name: "README.md（科研五步法）", files: 1, lines: 44 }
+      ]
+    },
+    {
+      name: "ai-bio（生命科学）", files: 30, lines: 3440, pct: 1.1, color: "#b58eb5",
+      children: [
+        { name: "services/bio-graphrag", files: 24, lines: 2446 },
+        { name: "skills（抗体/抗原 2 个）", files: 5, lines: 944 },
+        { name: "README.md", files: 1, lines: 50 }
       ]
     }
   ],
 
-  /* 非 skill 文件，合计 26 个文件 / 2,540 行 */
-  fileTypes: [
-    { name: "Python .py", files: 8, lines: 1432 },
-    { name: "补丁 .patch", files: 8, lines: 329 },
-    { name: "许可证/第三方声明", files: 3, lines: 376 },
-    { name: "文档 .md", files: 4, lines: 281 },
-    { name: "脚本 .sh", files: 1, lines: 56 },
-    { name: "配置 .txt", files: 1, lines: 55 },
-    { name: "配置 .gitignore", files: 1, lines: 11 }
+  /* 8 个新增 skill 的文件类型行数，合计 22,464 行 */
+  skillTypes: [
+    { name: "Python .py", lines: 16958 },
+    { name: "文档 .md", lines: 4172 },
+    { name: "HTML .html", lines: 722 },
+    { name: "Skill 配置", lines: 250 },
+    { name: "其他资源", lines: 382 }
   ],
 
-  /* 3 个新增 skill 的文件类型行数，合计 21 个文件 / 7,902 行 */
-  skillTypes: [
-    { name: "Python .py", lines: 6115 },
-    { name: "文档 .md", lines: 1294 },
-    { name: "HTML .html", lines: 321 },
-    { name: "Skill 配置", lines: 172 }
+  /* 非 skill 文件，合计 1,365 个文件 / 291,382 行 */
+  fileTypes: [
+    { name: "Python / 服务代码", files: 1020, lines: 245000 },
+    { name: "前端 / 静态资源", files: 180, lines: 30000 },
+    { name: "二进制模型资产", files: 24, lines: 0 },
+    { name: "文档 .md", files: 80, lines: 5000 },
+    { name: "配置 / 脚本 / 许可证", files: 61, lines: 11382 }
   ],
 
   /* ===== B. 算力作战体验和验证Lab · 工具清单 v6 ===== */
@@ -470,9 +702,27 @@ window.AI4S_DATA = {
     alignment: [
       {
         item: "郑寄望 / ww0205",
-        branch: "ww0205 · zhengjiwang@huawei.com · 4 提交 / +7,007 −5",
+        branch: "ww0205 · zhengjiwang@huawei.com · 4 提交 / +7,007 −5 · 7,002 净增",
         lab: "郑寄望 · 00614212 · 4 工具 / 68,613 LOC",
         note: "邮箱拼音一致，按同一人对照；Lab 记工具署名，AtomGit 记提交身份"
+      },
+      {
+        item: "毛明 / maoming",
+        branch: "maoming · 4 提交 / +105,807 · tools 三件套",
+        lab: "毛明 · 00561253 · 1 工具 / 5,658 LOC · 实验方案设计与审核",
+        note: "Lab 为实验方案 Agent 卡片，AtomGit 沉淀为 tools/LabDesign* 三件套"
+      },
+      {
+        item: "杨鑫 / y00907261",
+        branch: "y00907261 · 1 提交 / +84,267 · knowledge_and_data_ingestion",
+        lab: "杨鑫 · 00907261 · 2 工具 / 39,590 LOC · 知识引擎 + 文献分析",
+        note: "Lab 卡片对应知识引擎与文献分析两个 Agent；AtomGit 沉淀为统一知识接入服务"
+      },
+      {
+        item: "关文婷 / guanwenting",
+        branch: "guanwenting · 1 内容提交 / +77,502 · 多阶段反馈框架",
+        lab: "关文婷 · 00579872 · 2 工具 / 11,922 LOC · 数据反馈 + 计算模拟",
+        note: "Lab 为数据反馈 Agent 与计算模拟两个卡片；AtomGit 沉淀为 datapf 框架"
       },
       {
         item: "辩论与假说生成",
@@ -481,22 +731,16 @@ window.AI4S_DATA = {
         note: "同一产品的不同快照，diff 与仓库 LOC 口径不同，不相加"
       },
       {
-        item: "周维华",
-        branch: "未出现在分支增量",
-        lab: "4 工具 / 3,840 LOC · Git 3 提交 / +7 −7",
-        note: "Lab Git 表邮箱 zhouweihua3@huawei.com，可与署名作者对齐"
-      },
-      {
-        item: "陈义伟",
-        branch: "未出现在分支增量",
-        lab: "Git 45 提交 / 18 仓库 / +1,308,742 行",
-        note: "主要为仓库初始化提交，不在 8 位工具署名作者中"
-      },
-      {
         item: "gcw_8EkgHHri / ai-bio",
         branch: "3,440 行 · 30 文件 · 2 个抗体技能",
         lab: "无对应工具卡片",
         note: "两个来源覆盖范围不同：AtomGit 有 ai-bio 增量，Lab 清单未收录"
+      },
+      {
+        item: "xiaoqingzhu / sciaccel",
+        branch: "xiaoqingzhu · 5 提交 / +16,445 · 材料计算昇腾交付包",
+        lab: "无对应工具卡片",
+        note: "昇腾交付为新增能力，Lab 清单 v6 未收录"
       }
     ]
   }
