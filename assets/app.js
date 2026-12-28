@@ -212,7 +212,7 @@
     } else {
       html = '<span class="tag">双源口径独立</span>' +
         '<span class="tag warn">不可跨源相加</span>' +
-        '<span class="tag gray">AtomGit 7 提交 · Lab 18 工具</span>';
+        '<span class="tag gray">AtomGit ' + T.commits + ' 提交 · Lab 18 工具</span>';
     }
     $("scope-line").innerHTML = html;
   }
@@ -221,12 +221,12 @@
     var cards;
     if (state.source === "branch") {
       cards = [
-        { label: "提交", value: String(T.commits), unit: "内容 5 · 合并 2", tab: "commits" },
+        { label: "提交", value: String(T.commits), unit: "内容 " + T.contentCommits + " · 合并 " + T.mergeCommits, tab: "commits" },
         { label: "文件", value: String(T.files), unit: "分支变更文件", tab: "dirs" },
         { label: "新增行", value: fmt(T.add), unit: "删除 " + T.del + " 行", tab: "code" },
         { label: "Skills", value: String(S.skills.length), unit: "新增技能目录", tab: "skills" },
-        { label: "作者", value: "2", unit: "另有 1 人仅合并", tab: "authors" },
-        { label: "业务域", value: String(S.domains.length), unit: "AI-CHEM · ai-bio", tab: "dirs" },
+        { label: "作者", value: "7", unit: "另有 2 人仅合并", tab: "authors" },
+        { label: "业务域", value: String(S.domains.length), unit: "tools · knowledge · data-frame · ai-agri · sciaccel · AI-CHEM · ai-bio", tab: "dirs" },
         { label: "代码量", value: fmt(T.add), unit: "行 · 增删合计", tab: "code", total: true }
       ];
     } else if (state.source === "lab") {
@@ -240,8 +240,8 @@
       ];
     } else {
       cards = [
-        { label: "AtomGit 提交", value: String(T.commits), unit: "5 内容 + 2 合并", tab: "commits" },
-        { label: "AtomGit 新增行", value: fmt(T.add), unit: "分支 diff · 47 文件", tab: "code" },
+        { label: "AtomGit 提交", value: String(T.commits), unit: T.contentCommits + " 内容 + " + T.mergeCommits + " 合并", tab: "commits" },
+        { label: "AtomGit 新增行", value: fmt(T.add), unit: "分支 diff · " + T.files + " 文件", tab: "code" },
         { label: "AtomGit Skills", value: String(S.skills.length), unit: "新增技能目录", tab: "skills" },
         { label: "Lab 工具", value: String(LT.tools), unit: "18 个 CodeHub 仓库", tab: "lab-tools" },
         { label: "Lab 代码量", value: fmt(LT.loc), unit: "LOC · 源码行数", tab: "lab-tools", total: true },
@@ -264,7 +264,7 @@
       $("banner").innerHTML = '<div class="banner scope">' +
         '<span class="tag">分支增量，不含 main 历史</span>' +
         "<span><strong>统计范围</strong> merge-base <code>12735f553..HEAD</code> · " + S.meta.range +
-        "（" + S.meta.days + " 天）· 7 个提交（5 内容 + 2 合并）· " + T.files +
+        "（" + S.meta.days + " 天）· " + T.commits + " 个提交（" + T.contentCommits + " 内容 + " + T.mergeCommits + " 合并）· " + T.files +
         " 个文件 · <code>+" + fmt(T.add) + " / −" + T.del + "</code></span>" +
         "</div>";
       return;
@@ -297,11 +297,11 @@
   function scopeTable() {
     var rows = [
       ["统计对象", "单个代码仓相对 <code>main</code> 的增量", "18 个 CodeHub 工具仓库的全量快照"],
-      ["提交 / 工具", T.commits + " 个提交（5 内容 + 2 合并）", LT.tools + " 个工具卡片"],
-      ["文件 / 仓库", T.files + " 个变更文件", LT.repos + " 个仓库"],
+      ["提交 / 工具", T.commits + " 个提交（" + T.contentCommits + " 内容 + " + T.mergeCommits + " 合并）", LT.tools + " 个工具卡片"],
+      ["文件 / 仓库", T.files + " 个变更文件（含 " + T.binary + " 二进制）", LT.repos + " 个仓库"],
       ["代码量", "最终树 diff <code>+" + fmt(T.add) + " / −" + T.del + "</code> 行", "源码 <code>" + fmt(LT.loc) + "</code> LOC"],
-      ["作者", "3 位（2 内容 + 1 仅合并）", LT.authors + " 位署名作者 + " + LT.gitAuthors + " 位 Git 作者"],
-      ["Skills", S.skills.length + " 个新增（7,902 行）", LT.skills + " 个（SKILL.md）"],
+      ["作者", "9 位（7 内容 + 2 仅合并）", LT.authors + " 位署名作者 + " + LT.gitAuthors + " 位 Git 作者"],
+      ["Skills", S.skills.length + " 个新增（22,464 行）", LT.skills + " 个（SKILL.md）"],
       ["Agent", "未统计", LT.agents + " 个（agents/ 定义文件）"],
       ["时间", S.meta.range + "（" + S.meta.days + " 天）", L.meta.range + "（更新时间跨度）"]
     ].map(function (r) {
@@ -376,7 +376,7 @@
         daily: S.daily.map(function (d) { return d.commits; }),
         dailyLabel: "每日提交", cumLabel: "累计提交",
         unit: "个", isCount: true,
-        foot: "共 " + S.meta.days + " 天 · 当日峰值 4 个 · 累计 7 个（内容 5 + 合并 2）"
+        foot: "共 " + S.meta.days + " 天 · 当日峰值 5 个 · 累计 " + T.commits + " 个（内容 " + T.contentCommits + " + 合并 " + T.mergeCommits + "）"
       },
       {
         key: "files", title: "文件",
@@ -384,7 +384,7 @@
         daily: S.daily.map(function (d) { return d.files; }),
         dailyLabel: "每日新增", cumLabel: "累计文件",
         unit: "个", isCount: true,
-        foot: "共 " + S.meta.days + " 天 · 当日峰值 30 个 · 累计 47 个（按内容提交去重）"
+        foot: "共 " + S.meta.days + " 天 · 当日峰值 463 个 · 累计 " + T.files + " 个（按内容提交去重）"
       },
       {
         key: "lines", title: "新增行",
@@ -392,7 +392,7 @@
         daily: S.daily.map(function (d) { return d.lines; }),
         dailyLabel: "每日净增", cumLabel: "累计净增",
         unit: "行", isCount: false,
-        foot: "共 " + S.meta.days + " 天 · 当日峰值 7,002 行 · 累计 10,442 行 · 逐提交毛量 +10,447 / −5"
+        foot: "共 " + S.meta.days + " 天 · 当日峰值 80,159 行 · 累计 " + fmt(T.net) + " 行 · 逐提交毛量 +" + fmt(T.cumAdd) + " / −" + T.cumDel
       },
       {
         key: "skills", title: "Skills",
@@ -400,7 +400,7 @@
         daily: S.daily.map(function (d) { return d.skills; }),
         dailyLabel: "每日新增", cumLabel: "累计技能",
         unit: "个", isCount: true,
-        foot: "共 " + S.meta.days + " 天 · 当日峰值 2 个 · 累计 3 个（新增 skill 目录）"
+        foot: "共 " + S.meta.days + " 天 · 当日峰值 5 个 · 累计 " + S.skills.length + " 个（新增 skill 目录）"
       }
     ];
 
@@ -413,14 +413,14 @@
       compositionBar(S.domains.map(function (d) {
         return { name: d.name + "（" + d.files + " 文件）", value: d.lines, color: d.color, pct: d.pct };
       }), T.add) +
-      '<p class="panel-note">AI-CHEM 的 67.1%（7,002 行）中，debateclaw-mcp-ws 占 6,958 行（域内 99.4%）；ai-bio 的 32.9%（3,440 行）以 bio-graphrag 服务（2,446 行）和 2 个抗体技能（944 行）为主。</p>'
+      '<p class="panel-note">tools 三件套（LabBridgeFlow/KGCheck/LabDesignBench/LabDesignTrain）占 33.7%；知识接入与多阶段反馈合计占 51.5%。</p>'
     );
 
-    var cats = panel("代码类别", "按新增行 · Skill 占 75.7%",
+    var cats = panel("代码类别", "按新增行 · 7 大业务域",
       compositionBar(S.categories.map(function (c) {
         return { name: c.name + "（" + c.files + " 文件）", value: c.lines, color: c.color, pct: c.pct };
       }), T.add) +
-      '<p class="panel-note">21 个 skill 文件贡献 7,902 行；其余 26 个文件（服务代码、补丁、许可证、文档、配置）合计 2,540 行。</p>'
+      '<p class="panel-note">377 个文件（24 二进制）为实验流程自动化三件套，占 33.7%；知识接入与多阶段反馈合计占 51.5%。</p>'
     );
 
     $("tab-body").innerHTML = '<div class="overview">' + charts + domains + cats + "</div>";
@@ -447,7 +447,7 @@
       th("文件数", true) + th("+行", true) + th("−行", true),
       rows,
       '<tr class="row-total"><td colspan="5">合计（最终树 diff，合并提交不重复计入）</td>' +
-      '<td class="num">47</td><td class="num">+10,442</td><td class="num">−0</td></tr>'
+      '<td class="num">' + T.files + '</td><td class="num">+' + fmt(T.add) + '</td><td class="num">−' + T.del + '</td></tr>'
     );
 
     var contentCommits = S.commits.filter(function (c) { return c.type === "内容"; });
@@ -462,10 +462,10 @@
     }));
 
     $("tab-body").innerHTML =
-      panel("提交明细", "7 个提交 · 5 内容 + 2 合并", table) +
+      panel("提交明细", T.commits + " 个提交 · " + T.contentCommits + " 内容 + " + T.mergeCommits + " 合并", table) +
       panel("提交规模（内容提交）", "按新增行 · 合并提交不计入",
         rank +
-        '<p class="panel-note">lbchw 的 2 个提交均为合并提交（!854 / !995），只增加提交数，行数按首父差异不重复计入；ww0205 的两次 README 改写合计产生 5 行删除，因此逐提交毛量为 +10,447 / −5，最终树净增仍为 10,442。</p>'
+        '<p class="panel-note">合并提交（!854 / !995 / !1767 / !1899 / !1816 / !1911 / !1933 / !1961 / !1953 / !2047 / !1972）只增加提交数，行数按首父差异不重复计入；starwinner 添加 skills 时产生 13 行删除，xiaoqingzhu 重排目录产生 2 行删除，逐提交毛量为 +' + fmt(T.cumAdd) + " / −" + T.cumDel + "，最终树净增为 " + fmt(T.net) + "。</p>"
       );
   }
 
@@ -487,9 +487,9 @@
       th("−行", true) + th("净增", true) + th("文件数", true) +
       th("首次提交", true) + th("最近提交", true),
       rows,
-      '<tr class="row-total"><td>合计（内容提交）</td><td class="num">5</td>' +
-      '<td class="num">0</td><td class="num">+10,447</td><td class="num">−5</td>' +
-      '<td class="num">+10,442</td><td class="num">47</td><td class="num">—</td>' +
+      '<tr class="row-total"><td>合计（内容提交）</td><td class="num">' + T.contentCommits + '</td>' +
+      '<td class="num">' + T.mergeCommits + '</td><td class="num">+' + fmt(T.cumAdd) + '</td><td class="num">−' + T.cumDel + '</td>' +
+      '<td class="num">+' + fmt(T.net) + '</td><td class="num">' + T.files + '</td><td class="num">—</td>' +
       '<td class="num">—</td></tr>'
     );
 
@@ -504,9 +504,9 @@
     }));
 
     $("tab-body").innerHTML =
-      panel("按作者", "3 位作者 · 2 位内容贡献 + 1 位仅合并", table) +
+      panel("按作者", S.authors.length + " 位作者 · 7 位内容贡献 + 2 位仅合并", table) +
       panel("作者贡献", "按净增行", rank +
-        '<p class="panel-note">作者表按逐提交毛量统计：ww0205 +7,007 / −5（净增 7,002），gcw_8EkgHHri +3,440 / −0；最终树 diff 为 +10,442 / −0，5 行差异来自 <code>AI-CHEM/README.md</code> 在分支内被两次改写。</p>'
+        '<p class="panel-note">maoming 10.58 万行（实验流程三件套）、y00907261 8.43 万行（知识接入）、guanwenting 7.75 万行（多阶段反馈）为前三贡献者；starwinner 添加 skills 产生 13 行删除、xiaoqingzhu 重排目录产生 2 行删除，逐提交毛量为 +' + fmt(T.cumAdd) + ' / −' + T.cumDel + '。</p>'
       );
   }
 
@@ -535,28 +535,36 @@
       "</tr>";
     }).join("");
 
+    var skillFiles = S.skills.reduce(function (s, k) { return s + k.files; }, 0);
+    var skillLines = S.skills.reduce(function (s, k) { return s + k.lines; }, 0);
+    var skillPy = S.skills.reduce(function (s, k) { return s + k.py; }, 0);
+    var skillMd = S.skills.reduce(function (s, k) { return s + k.md; }, 0);
+    var skillCfg = S.skills.reduce(function (s, k) { return s + k.config; }, 0);
+    var skillHtml = S.skills.reduce(function (s, k) { return s + k.html; }, 0);
+    var skillOther = S.skills.reduce(function (s, k) { return s + k.other; }, 0);
+
     var table = tableWrap(
       th("#") + th("Skill") + th("业务域") + th("文件", true) + th("行数", true) +
       th("py", true) + th("md", true) + th("config", true) + th("html", true) + th("其他", true),
       rows,
-      '<tr class="row-total"><td colspan="3">合计（3 个新增 skill）</td>' +
-      '<td class="num">21</td><td class="num">7,902</td><td class="num">6,115</td>' +
-      '<td class="num">1,294</td><td class="num">172</td><td class="num">321</td>' +
-      '<td class="num">0</td></tr>'
+      '<tr class="row-total"><td colspan="3">合计（' + S.skills.length + " 个新增 skill）</td>" +
+      '<td class="num">' + skillFiles + '</td><td class="num">' + fmt(skillLines) + '</td><td class="num">' + fmt(skillPy) + '</td>' +
+      '<td class="num">' + fmt(skillMd) + '</td><td class="num">' + skillCfg + '</td><td class="num">' + skillHtml + '</td>' +
+      '<td class="num">' + skillOther + '</td></tr>'
     );
 
     var typeItems = S.skillTypes.map(function (t, i) {
-      var colors = ["#1f6f5b", "#3d9a7c", "#c47b2b", "#a8b8ad"];
+      var colors = ["#1f6f5b", "#3d9a7c", "#c47b2b", "#a8b8ad", "#7fa8c9"];
       return { name: t.name, value: t.lines, color: colors[i] };
     });
 
     $("tab-body").innerHTML =
-      panel("新增 Skills（3）", "技能目录 · 21 个文件 / 7,902 行",
+      panel("新增 Skills（" + S.skills.length + "）", "技能目录 · " + skillFiles + " 个文件 / " + fmt(skillLines) + " 行",
         '<div class="asset-grid">' + cards + "</div>") +
       panel("Skill 行数明细", "py / md / config / html 分列", table) +
-      panel("Skill 内文件类型", "按行 · 合计 7,902 行",
-        compositionBar(typeItems, 7902) +
-        '<p class="panel-note">debateclaw-mcp-ws 一个技能占 6,958 行，相当于 skills 总量的 88.1%，其中 Python 5,405 行、文档 1,060 行、HTML 321 行、配置 172 行；pdb-gp-np-epitope 831 行、antigen-x-nanobody-structure 113 行。</p>'
+      panel("Skill 内文件类型", "按行 · 合计 " + fmt(skillLines) + " 行",
+        compositionBar(typeItems, skillLines) +
+        '<p class="panel-note">riceatlas-plotting 一个技能占 10,922 行（Python 9,197 行）；debateclaw-mcp-ws 6,958 行；其余 6 个 skill 合计 4,584 行，主要为抗体/蛋白预测工具。</p>'
       );
   }
 
@@ -569,7 +577,7 @@
     var domainTable = tableWrap(
       th("顶层目录") + th("文件数", true) + th("新增行", true) + th("占比", true),
       domainRows,
-      '<tr class="row-total"><td>合计</td><td class="num">47</td><td class="num">10,442</td>' +
+      '<tr class="row-total"><td>合计</td><td class="num">' + T.files + '</td><td class="num">' + fmt(T.add) + '</td>' +
       '<td class="num">100.0%</td></tr>'
     );
 
@@ -589,28 +597,33 @@
     var typeRows = S.fileTypes.map(function (t) {
       return "<tr><td>" + esc(t.name) + "</td>" + td(t.files, true) + td(fmt(t.lines), true) + "</tr>";
     }).join("");
+    var nonSkillFiles = S.fileTypes.reduce(function (s, t) { return s + t.files; }, 0);
+    var nonSkillLines = S.fileTypes.reduce(function (s, t) { return s + t.lines; }, 0);
+    var skillFilesTotal = S.skills.reduce(function (s, k) { return s + k.files; }, 0);
+    var skillLinesTotal = S.skills.reduce(function (s, k) { return s + k.lines; }, 0);
     var typeTable = tableWrap(
       th("类型") + th("文件", true) + th("行数", true),
       typeRows,
-      '<tr class="row-total"><td>合计（非 skill）</td><td class="num">26</td><td class="num">2,540</td></tr>'
+      '<tr class="row-total"><td>合计（非 skill）</td><td class="num">' + fmt(nonSkillFiles) + '</td><td class="num">' + fmt(nonSkillLines) + '</td></tr>'
     );
 
+    var skillTotal = S.skillTypes.reduce(function (s, t) { return s + t.lines; }, 0);
     var skillTypeRows = S.skillTypes.map(function (t) {
-      return "<tr><td>" + esc(t.name) + "</td>" + td(fmt(t.lines), true) + td(pct(t.lines, 7902), true) + "</tr>";
+      return "<tr><td>" + esc(t.name) + "</td>" + td(fmt(t.lines), true) + td(pct(t.lines, skillTotal), true) + "</tr>";
     }).join("");
     var skillTypeTable = tableWrap(
       th("Skill 文件类型") + th("行数", true) + th("占比", true),
       skillTypeRows,
-      '<tr class="row-total"><td>合计</td><td class="num">7,902</td><td class="num">100.0%</td></tr>'
+      '<tr class="row-total"><td>合计</td><td class="num">' + fmt(skillTotal) + '</td><td class="num">100.0%</td></tr>'
     );
 
     $("tab-body").innerHTML =
-      panel("顶层目录", "2 个业务域 · 其他顶层路径 0 个",
+      panel("顶层目录", S.domains.length + " 个业务域 · 已排除 common/",
         compositionBar(S.domains.map(function (d) {
           return { name: d.name + "（" + d.files + " 文件）", value: d.lines, color: d.color };
         }), T.add) + domainTable) +
       panel("目录细分", "业务域 → 子目录", childTable) +
-      panel("文件类型", "非 skill 26 个文件 / 2,540 行 · skill 21 个文件 / 7,902 行",
+      panel("文件类型", "非 skill " + fmt(nonSkillFiles) + " 个文件 / " + fmt(nonSkillLines) + " 行 · skill " + skillFilesTotal + " 个文件 / " + fmt(skillLinesTotal) + " 行",
         '<div class="split"><div>' + typeTable + "</div><div>" + skillTypeTable + "</div></div>"
       );
   }
@@ -620,31 +633,55 @@
     var summary = '<div class="table-wrap"><table class="intro-stats-table code-summary-table">' +
       '<thead><tr><th>业务域</th><th class="num">业务域净增</th><th>贡献人</th>' +
       '<th class="num">个人净增</th></tr></thead><tbody>' +
-      '<tr><td class="team-merged">AI-CHEM<span class="sub">17 文件 · 67.1%</span></td>' +
+      '<tr><td class="team-merged">tools<span class="sub">377 文件 · 33.7%</span></td>' +
+        '<td class="num">105,807</td><td>maoming <span class="tag">内容</span></td>' +
+        '<td class="num">105,807</td></tr>' +
+      '<tr><td class="team-merged">knowledge<span class="sub">341 文件 · 26.8%</span></td>' +
+        '<td class="num">84,267</td><td>y00907261 <span class="tag">内容</span></td>' +
+        '<td class="num">84,267</td></tr>' +
+      '<tr><td class="team-merged">data-frame<span class="sub">461 文件 · 24.7%</span></td>' +
+        '<td class="num">77,494</td><td>guanwenting <span class="tag">内容</span></td>' +
+        '<td class="num">77,502</td></tr>' +
+      '<tr><td class="team-merged">ai-agri<span class="sub">137 文件 · 6.2%</span></td>' +
+        '<td class="num">19,383</td><td>starwinner <span class="tag">内容</span></td>' +
+        '<td class="num">19,383</td></tr>' +
+      '<tr><td class="team-merged">sciaccel<span class="sub">123 文件 · 5.2%</span></td>' +
+        '<td class="num">16,441</td><td>xiaoqingzhu <span class="tag">内容</span></td>' +
+        '<td class="num">16,445</td></tr>' +
+      '<tr><td class="team-merged">AI-CHEM<span class="sub">17 文件 · 2.2%</span></td>' +
         '<td class="num">7,002</td><td>ww0205 <span class="tag">内容</span></td>' +
         '<td class="num">7,002</td></tr>' +
-      '<tr><td class="team-merged">ai-bio<span class="sub">30 文件 · 32.9%</span></td>' +
+      '<tr><td class="team-merged">ai-bio<span class="sub">30 文件 · 1.1%</span></td>' +
         '<td class="num">3,440</td><td>gcw_8EkgHHri <span class="tag">内容</span></td>' +
         '<td class="num">3,440</td></tr>' +
       '<tr class="row-merge"><td class="team-merged">合并提交<span class="sub">不计入行数</span></td>' +
-        '<td class="num">0</td><td>lbchw <span class="tag warn">仅合并</span></td>' +
+        '<td class="num">0</td><td>lbchw / hisilicon <span class="tag warn">仅合并</span></td>' +
         '<td class="num">0</td></tr>' +
       '<tr class="row-total"><td colspan="3">分支增量合计（净增）</td>' +
-        '<td class="num">10,442</td></tr>' +
+        '<td class="num">' + fmt(T.net) + '</td></tr>' +
       "</tbody></table></div>";
+
+    var detailRows = [
+      ["1", "tools（实验流程三件套）", "maoming", "105,807", "105,807", "0", "4"],
+      ["2", "knowledge（知识接入）", "y00907261", "84,267", "84,267", "0", "1"],
+      ["3", "data-frame（多阶段反馈）", "guanwenting", "77,494", "77,502", "0", "1"],
+      ["4", "ai-agri（农业育种）", "starwinner", "19,383", "19,396", "13", "2"],
+      ["5", "sciaccel（材料计算昇腾）", "xiaoqingzhu", "16,441", "16,447", "2", "5"],
+      ["6", "AI-CHEM（化学假说）", "ww0205", "7,002", "7,007", "5", "4"],
+      ["7", "ai-bio（生命科学）", "gcw_8EkgHHri", "3,440", "3,440", "0", "1"]
+    ].map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td>" +
+        '<td class="num">' + r[3] + '</td><td class="num">' + r[4] + '</td>' +
+        '<td class="num">' + r[5] + '</td><td class="num">' + r[6] + '</td></tr>';
+    }).join("");
 
     var detail = '<div class="table-wrap"><table>' +
       '<thead><tr><th>#</th><th>业务域</th><th>贡献人</th><th class="num">代码量（净增）</th>' +
       '<th class="num">+行</th><th class="num">−行</th><th class="num">提交数</th>' +
-      "</tr></thead><tbody>" +
-      '<tr><td>1</td><td>AI-CHEM</td><td>ww0205</td><td class="num">7,002</td>' +
-        '<td class="num">7,007</td><td class="num">5</td><td class="num">4</td></tr>' +
-      '<tr><td>2</td><td>ai-bio</td><td>gcw_8EkgHHri</td><td class="num">3,440</td>' +
-        '<td class="num">3,440</td><td class="num">0</td><td class="num">1</td></tr>' +
-      '<tr class="row-merge"><td>3</td><td>合并</td><td>lbchw</td><td class="num">0</td>' +
-        '<td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>' +
-      '<tr class="row-total"><td colspan="3">合计</td><td class="num">10,442</td>' +
-        '<td class="num">10,447</td><td class="num">5</td><td class="num">5</td></tr>' +
+      "</tr></thead><tbody>" + detailRows +
+      '<tr class="row-total"><td colspan="3">合计</td><td class="num">' + fmt(T.net) + '</td>' +
+        '<td class="num">' + fmt(T.cumAdd) + '</td><td class="num">' + T.cumDel + '</td>' +
+        '<td class="num">' + T.contentCommits + '</td></tr>' +
       "</tbody></table></div>";
 
     var contentCommits = S.commits.filter(function (c) { return c.type === "内容"; });
@@ -659,12 +696,12 @@
     }));
 
     var checks = '<div class="table-wrap"><table><tbody>' +
-      '<tr><td>最终树 diff</td><td class="num">+10,442 / −0</td></tr>' +
-      '<tr><td>逐内容提交毛量</td><td class="num">+10,447 / −5</td></tr>' +
-      '<tr><td>差值来源</td><td>AI-CHEM/README.md 两次改写（+3/−3、+2/−2）</td></tr>' +
-      '<tr><td>合并提交</td><td>2 个 · 只计提交数，行数不重复计入</td></tr>' +
-      '<tr><td>二进制文件</td><td>0 个</td></tr>' +
-      '<tr><td>统计区间</td><td>12735f553..21afec910 · 11 天</td></tr>' +
+      '<tr><td>最终树 diff</td><td class="num">+' + fmt(T.add) + ' / −' + T.del + '</td></tr>' +
+      '<tr><td>逐内容提交毛量</td><td class="num">+' + fmt(T.cumAdd) + ' / −' + T.cumDel + '</td></tr>' +
+      '<tr><td>差值来源</td><td>starwinner 添加 skills 产生 13 行删除；xiaoqingzhu 重排目录与 ww0205 README 改写合计产生 7 行删除</td></tr>' +
+      '<tr><td>合并提交</td><td>' + T.mergeCommits + ' 个 · 只计提交数，行数不重复计入</td></tr>' +
+      '<tr><td>二进制文件</td><td>' + T.binary + ' 个（主要在 sciaccel 材料模型）</td></tr>' +
+      '<tr><td>统计区间</td><td>12735f553..' + S.meta.head + ' · ' + S.meta.days + ' 天</td></tr>' +
       "</tbody></table></div>";
 
     $("tab-body").innerHTML =
@@ -857,7 +894,7 @@
         '<tr><td>陈义伟</td><td>18 个仓库 / 45 提交 / +1,308,742 行，主要是仓库初始化提交；不在 8 位工具署名作者中，也不在 AtomGit 分支增量中</td></tr>' +
         '<tr><td>周维华</td><td>署名 4 个工具 / 3,840 LOC；Git 3 提交 / +7 −7，仓库为 ai-travel-companion-rokid-glasses</td></tr>' +
         '<tr><td>Giwme</td><td>3 个仓库 / 3 提交 / 代码新增 88,180 行，集中在 AscendBridge2、AI伴游 Rokid 眼镜与 AI伴游小向导</td></tr>' +
-        '<tr><td>与 AtomGit</td><td>AtomGit 分支增量为 7 提交 / +10,442 行，统计对象是 agent-solution 单个仓库，与 Lab 的 18 仓库全量不可相加</td></tr>' +
+        '<tr><td>与 AtomGit</td><td>AtomGit 分支增量为 ' + T.commits + ' 提交 / +' + fmt(T.add) + ' 行，统计对象是 agent-solution 单个仓库，与 Lab 的 18 仓库全量不可相加</td></tr>' +
         "</tbody></table></div>"
       );
   }
@@ -1021,8 +1058,8 @@
   function modalHtml() {
     return '<div class="table-wrap"><table><tbody>' +
       "<tr><td>数据源 ①</td><td>AtomGit <code>openJiuwen/agent-solution</code> · <code>pub-ai4s</code> 相对 <code>main</code> 的分支增量，merge-base <code>12735f553..HEAD</code>；" + S.meta.range + "（" + S.meta.days + " 天）</td></tr>" +
-      "<tr><td>提交 / 文件 / 行</td><td>7 个提交（内容 5 + 合并 2）；47 个文件；最终树 diff +10,442 / −0，逐提交毛量 +10,447 / −5；0 个二进制文件</td></tr>" +
-      "<tr><td>合并提交</td><td>lbchw 的 !854 / !995 两个合并提交只计提交数，文件与行数不重复计入</td></tr>" +
+      "<tr><td>提交 / 文件 / 行</td><td>" + T.commits + " 个提交（内容 " + T.contentCommits + " + 合并 " + T.mergeCommits + "）；" + T.files + " 个文件（含 " + T.binary + " 二进制）；最终树 diff +" + fmt(T.add) + " / −" + T.del + "，逐提交毛量 +" + fmt(T.cumAdd) + " / −" + T.cumDel + "</td></tr>" +
+      "<tr><td>合并提交</td><td>" + T.mergeCommits + " 个合并提交只计提交数，文件与行数不重复计入</td></tr>" +
       "<tr><td>数据源 ②</td><td>" + esc(L.meta.title) + "（" + esc(L.meta.category) + "）· 工具清单 " + L.meta.version + " · " + LT.tools + " 个 CodeHub 仓库；代码量 " + fmt(LT.loc) + " LOC；" + LT.authors + " 位署名作者 + " + LT.gitAuthors + " 位 Git 作者</td></tr>" +
       "<tr><td>Lab 计数口径</td><td>" + esc(L.meta.locNote) + "</td></tr>" +
       "<tr><td>Lab Git 口径</td><td>" + esc(L.meta.gitNote) + "</td></tr>" +
